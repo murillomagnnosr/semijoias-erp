@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Vendas - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="fas fa-cash-register"></i> Vendas</h2>
+        <a th:href="@{/vendas/nova}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Nova Venda
+        </a>
+    </div>
+
+    <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+    <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Pagamento</th>
+                        <th>Itens</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="v : ${vendas}">
+                        <td th:text="${v.id}">1</td>
+                        <td th:text="${#temporals.format(v.dataVenda, 'dd/MM/yyyy HH:mm')}">data</td>
+                        <td th:text="${v.cliente != null} ? ${v.cliente.nome} : 'Consumidor não identificado'">cliente</td>
+                        <td th:text="${v.formaPagamento}">pix</td>
+                        <td th:text="${v.itens != null} ? ${v.itens.size()} : 0">0</td>
+                        <td>R$ <span th:text="${#numbers.formatDecimal(v.valorTotal, 1, 'POINT', 2, 'COMMA')}">0,00</span></td>
+                        <td>
+                            <span class="badge bg-success" th:if="${v.status == 'CONFIRMADA'}">Confirmada</span>
+                            <span class="badge bg-secondary" th:if="${v.status == 'CANCELADA'}">Cancelada</span>
+                            <span class="badge bg-warning text-dark" th:if="${v.status == 'PENDENTE'}">Pendente</span>
+                        </td>
+                        <td class="text-end">
+                            <form th:if="${v.status == 'CONFIRMADA'}" th:action="@{/vendas/{id}/cancelar(id=${v.id})}"
+                                  method="post" class="d-inline"
+                                  onsubmit="return confirm('Cancelar esta venda? O estoque será estornado.');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-ban"></i> Cancelar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(vendas)}">
+                        <td colspan="8" class="text-center text-muted">Nenhuma venda registrada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

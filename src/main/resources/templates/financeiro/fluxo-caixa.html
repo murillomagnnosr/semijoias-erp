@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Fluxo de Caixa - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4"><i class="fas fa-chart-line"></i> Fluxo de Caixa</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form th:action="@{/financeiro/fluxo-caixa}" method="get" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Período</label>
+                    <select name="periodo" class="form-select" onchange="this.form.submit()">
+                        <option value="DIA" th:selected="${periodo == 'DIA'}">Dia</option>
+                        <option value="SEMANA" th:selected="${periodo == 'SEMANA'}">Semana</option>
+                        <option value="MES" th:selected="${periodo == 'MES'}">Mês</option>
+                        <option value="ANO" th:selected="${periodo == 'ANO'}">Ano</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title">Saldo Inicial</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(fluxo.saldoInicial, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title text-success">Entradas</div>
+                <div class="card-value text-success">R$ <span th:text="${#numbers.formatDecimal(fluxo.entradas, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title text-danger">Saídas</div>
+                <div class="card-value text-danger">R$ <span th:text="${#numbers.formatDecimal(fluxo.saidas, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title">Saldo Final</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(fluxo.saldoFinal, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="mb-1"><strong>Período:</strong> <span th:text="${fluxo.periodo}">MES</span></p>
+            <p class="mb-0 text-muted">
+                <span th:text="${#temporals.format(fluxo.dataInicio, 'dd/MM/yyyy')}">início</span>
+                até
+                <span th:text="${#temporals.format(fluxo.dataFim, 'dd/MM/yyyy')}">fim</span>
+            </p>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Gestão de Semijoias — Interface</title>
+<style>
+  :root{
+    --salmon:#FA8072;--salmon-dark:#EF6553;--salmon-darker:#E0503D;--salmon-soft:#FEEAE6;--salmon-tint:#FFF5F3;
+    --ink:#1F2329;--text:#4A4F57;--muted:#8A909C;--bg:#F4F6F9;--surface:#FFF;--surface2:#F8FAFC;--border:#EAEDF1;--border-strong:#DCE0E6;
+    --success:#2EA56A;--success-soft:#E5F5EC;--danger:#E5533C;--danger-soft:#FCEBE7;--warning:#D98A0B;--warning-soft:#FBF1DD;
+    --grad:linear-gradient(135deg,#FA8072,#F2624F);--sh:0 1px 2px rgba(20,28,45,.05);--shmd:0 8px 24px rgba(20,28,45,.10);
+  }
+  [data-theme="dark"]{
+    --salmon:#FF8E80;--salmon-dark:#FF7A69;--salmon-darker:#FFB1A6;--salmon-soft:rgba(250,128,114,.18);--salmon-tint:rgba(250,128,114,.10);
+    --ink:#F3F5F8;--text:#C2C8D2;--muted:#828A98;--bg:#0F1216;--surface:#171B21;--surface2:#1E232B;--border:#272D36;--border-strong:#353C47;
+    --success-soft:rgba(46,165,106,.16);--danger-soft:rgba(229,83,60,.18);--warning-soft:rgba(217,138,11,.18);
+    --sh:0 1px 2px rgba(0,0,0,.4);--shmd:0 10px 30px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  .shell{display:flex;min-height:100vh}
+  .sidebar{width:260px;flex:0 0 260px;background:var(--surface);border-right:1px solid var(--border);transition:background .3s,border-color .3s}
+  .brand{display:flex;align-items:center;gap:12px;padding:22px 22px 14px}
+  .brand .mark{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(250,128,114,.4)}
+  .brand .mark svg{width:20px;height:20px}
+  .brand .txt{font-weight:700;color:var(--ink);font-size:15px;line-height:1.15;letter-spacing:-.02em}
+  .nav{padding:4px 14px 28px}
+  .sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);padding:18px 12px 7px}
+  .item{display:flex;align-items:center;gap:12px;padding:10px 13px;margin-bottom:3px;border-radius:11px;color:var(--text);font-weight:500;font-size:13.5px;cursor:pointer;transition:.15s}
+  .item svg{width:17px;height:17px;color:var(--muted);flex:0 0 17px}
+  .item:hover{background:var(--salmon-tint);color:var(--salmon-darker)}.item:hover svg{color:var(--salmon)}
+  .item.active{background:var(--grad);color:#fff;box-shadow:0 6px 14px rgba(250,128,114,.32)}.item.active svg{color:#fff}
+  .content{flex:1;min-width:0}
+  .topbar{height:66px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 28px;transition:background .3s,border-color .3s}
+  .tt{width:38px;height:38px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:16px}
+  .tt:hover{color:var(--salmon-darker);border-color:var(--salmon);background:var(--salmon-tint)}
+  .chip{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text)}
+  .chip .av{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+  .btn{border-radius:11px;font-weight:600;font-size:13px;padding:7px 14px;border:1px solid #F3C6BD;background:transparent;color:var(--danger);cursor:pointer}
+  .page{padding:30px 34px 50px}
+  .page h2{font-size:24px;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin-bottom:24px;font-size:13.5px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+  .stat{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px;box-shadow:var(--sh);transition:.25s}
+  .stat:hover{box-shadow:var(--shmd);transform:translateY(-3px)}
+  .stat .t{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:12px;padding-right:50px}
+  .stat .v{font-size:27px;font-weight:750;color:var(--ink);letter-spacing:-.025em}
+  .stat .v.green{color:var(--success)}.stat .v.red{color:var(--danger)}.stat .v.warn{color:var(--warning)}
+  .stat .ic{position:absolute;top:20px;right:20px;width:42px;height:42px;border-radius:12px;background:var(--salmon-soft);color:var(--salmon-darker);display:grid;place-items:center}
+  .stat .ic.warn{background:var(--warning-soft);color:var(--warning)}.stat .ic.red{background:var(--danger-soft);color:var(--danger)}
+  .stat .ic svg{width:18px;height:18px}
+  .seclabel{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 14px;display:flex;align-items:center;gap:8px}
+  .seclabel svg{width:15px;height:15px;color:var(--salmon)}
+  .cards2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh);overflow:hidden;transition:.3s}
+  .card-h{padding:17px 22px;border-bottom:1px solid var(--border);font-weight:650;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .card-h svg{width:16px;height:16px;color:var(--salmon)}
+  .card-b{padding:22px}
+  .bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:8px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end}
+  .bar .col{width:100%;max-width:40px;background:var(--grad);border-radius:7px 7px 0 0}
+  .bar .lbl{font-size:11px;color:var(--muted);text-align:center}
+  .barh{display:flex;flex-direction:column;gap:13px}
+  .barh .row{display:flex;align-items:center;gap:10px}
+  .barh .row .n{width:130px;font-size:12.5px;color:var(--text)}
+  .barh .row .track{flex:1;background:var(--bg);border-radius:7px;height:20px;overflow:hidden}
+  .barh .row .fill{height:100%;background:var(--salmon-dark);border-radius:7px}
+  table{width:100%;border-collapse:collapse}
+  th{background:var(--surface2);color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:13px 15px;border-bottom:1px solid var(--border)}
+  td{padding:14px 15px;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text)}
+  tr:last-child td{border-bottom:none}
+  .badge{padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:600;color:#fff;display:inline-block}
+  .badge.s{background:var(--success)}.badge.p{background:var(--salmon)}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cards2{grid-template-columns:1fr}.sidebar{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6zm1.2 2L4.8 8.5h4.1L7.2 5zm9.6 0l-1.7 3.5h4.1L16.8 5zM12 5.4L10 8.5h4L12 5.4zM5.3 10.5l5.2 6.9-1.8-6.9H5.3zm9.9 0l-1.8 6.9 5.2-6.9h-3.4zm-4.2 0l1 7 1-7h-2z"/></svg></span>
+      <span class="txt">Gestão de<br>Semijoias</span>
+    </div>
+    <nav class="nav">
+      <div class="sec">Principal</div>
+      <div class="item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg> Dashboard</div>
+      <div class="sec">Operação</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 10h20M7 7V4h10v3"/></svg> Vendas</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11H3z"/><path d="M3 9h18"/></svg> Estoque</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> Inventários</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg> Produtos</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg> Categorias</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3.5-6 7-6s7 2 7 6M17 11a3 3 0 100-6"/></svg> Clientes</div>
+      <div class="sec">Financeiro</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg> Fluxo de Caixa</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg> Contas a Pagar</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M5 8h9a3 3 0 010 6H8a3 3 0 000 6h11"/></svg> Contas a Receber</div>
+      <div class="sec">Sistema</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg> Relatórios</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg> Usuários</div>
+    </nav>
+  </aside>
+  <div class="content">
+    <div class="topbar">
+      <button class="tt" id="tt" title="Alternar tema">🌙</button>
+      <span class="chip"><span class="av">A</span> admin</span>
+      <button class="btn">↪ Sair</button>
+    </div>
+    <div class="page">
+      <h2>Dashboard</h2>
+      <div class="sub">Visão geral do negócio</div>
+
+      <div class="grid">
+        <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div class="t">Faturamento do Dia</div><div class="v">R$ 69,80</div></div>
+        <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div><div class="t">Faturamento do Mês</div><div class="v">R$ 69,80</div></div>
+        <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 10h20M7 7V4h10v3"/></svg></div><div class="t">Total de Vendas</div><div class="v">1</div></div>
+        <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3.5-6 7-6s7 2 7 6"/></svg></div><div class="t">Clientes</div><div class="v">3</div></div>
+      </div>
+
+      <div class="grid">
+        <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></div><div class="t">Produtos Cadastrados</div><div class="v">2</div></div>
+        <div class="stat"><div class="ic warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 21h20z"/><path d="M12 9v5M12 17h.01"/></svg></div><div class="t">Estoque Baixo</div><div class="v warn">1</div></div>
+        <div class="stat"><div class="ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14"/></svg></div><div class="t">Sem Estoque</div><div class="v red">0</div></div>
+        <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-9-9V4h7z"/></svg></div><div class="t">Categorias</div><div class="v">10</div></div>
+      </div>
+
+      <div class="seclabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4a2 2 0 010 4H9"/></svg> Financeiro</div>
+      <div class="grid">
+        <div class="stat"><div class="t">Receitas (mês)</div><div class="v green">R$ 69,80</div></div>
+        <div class="stat"><div class="t">Despesas (mês)</div><div class="v red">R$ 10,00</div></div>
+        <div class="stat"><div class="t">Lucro Bruto</div><div class="v">R$ 50,00</div></div>
+        <div class="stat"><div class="t">Lucro Líquido</div><div class="v">R$ 40,00</div></div>
+      </div>
+
+      <div class="cards2">
+        <div class="card">
+          <div class="card-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg> Produtos por Categoria</div>
+          <div class="card-b">
+            <div class="bars">
+              <div class="bar"><div class="col" style="height:80%"></div><div class="lbl">Brincos</div></div>
+              <div class="bar"><div class="col" style="height:45%"></div><div class="lbl">Colares</div></div>
+              <div class="bar"><div class="col" style="height:25%"></div><div class="lbl">Anéis</div></div>
+              <div class="bar"><div class="col" style="height:18%"></div><div class="lbl">Pulseiras</div></div>
+              <div class="bar"><div class="col" style="height:12%"></div><div class="lbl">Outros</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"/></svg> Produtos Mais Vendidos</div>
+          <div class="card-b">
+            <div class="barh">
+              <div class="row"><span class="n">Brinco Gota Cristal</span><span class="track"><span class="fill" style="width:90%"></span></span></div>
+              <div class="row"><span class="n">Colar Ponto de Luz</span><span class="track"><span class="fill" style="width:38%"></span></span></div>
+              <div class="row"><span class="n">Anel Solitário</span><span class="track"><span class="fill" style="width:22%"></span></span></div>
+            </div>
+            <table style="margin-top:18px">
+              <thead><tr><th>Venda</th><th>Cliente</th><th>Total</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#1</td><td>Consumidor não identificado</td><td>R$ 69,80</td><td><span class="badge s">Confirmada</span></td></tr>
+                <tr><td>#2</td><td>Maria Souza</td><td>R$ 119,70</td><td><span class="badge p">PIX</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var tt = document.getElementById('tt');
+  tt.addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    tt.textContent = dark ? '🌙' : '☀️';
+  });
+</script>
+</body>
+</html>

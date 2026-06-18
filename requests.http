@@ -1,0 +1,244 @@
+### Variáveis
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### ==================== AUTENTICAÇÃO ====================
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "login": "admin",
+  "senha": "admin123"
+}
+
+### Registrar novo usuário
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "login": "usuario1",
+  "senha": "senha123",
+  "nome": "Usuário Teste",
+  "email": "usuario@example.com",
+  "perfil": "OPERADOR"
+}
+
+### ==================== CATEGORIAS ====================
+
+### Listar categorias
+GET {{baseUrl}}/api/categorias
+Accept: {{contentType}}
+
+### Criar categoria
+POST {{baseUrl}}/api/categorias
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "nome": "Brincos Premium",
+  "descricao": "Brincos de alta qualidade",
+  "ativo": true
+}
+
+### Obter categoria por ID
+GET {{baseUrl}}/api/categorias/1
+Accept: {{contentType}}
+
+### Atualizar categoria
+PUT {{baseUrl}}/api/categorias/1
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "nome": "Brincos Premium Atualizado",
+  "descricao": "Descrição atualizada",
+  "ativo": true
+}
+
+### Deletar categoria
+DELETE {{baseUrl}}/api/categorias/1
+Authorization: Bearer {seu_token_aqui}
+
+### ==================== PRODUTOS ====================
+
+### Listar produtos
+GET {{baseUrl}}/api/produtos
+Accept: {{contentType}}
+
+### Criar produto
+POST {{baseUrl}}/api/produtos
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "codigo": "PROD001",
+  "nome": "Brinco Cristal",
+  "descricao": "Brinco com cristal importado",
+  "categoriaId": 1,
+  "precoCompra": 15.00,
+  "precoVenda": 45.00,
+  "quantidadeEstoque": 50,
+  "fornecedorId": 1,
+  "status": "ATIVO"
+}
+
+### Obter produto por ID
+GET {{baseUrl}}/api/produtos/1
+Accept: {{contentType}}
+
+### Buscar produtos por nome
+GET {{baseUrl}}/api/produtos/buscar?nome=Brinco
+Accept: {{contentType}}
+
+### Atualizar produto
+PUT {{baseUrl}}/api/produtos/1
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "codigo": "PROD001",
+  "nome": "Brinco Cristal Atualizado",
+  "descricao": "Descrição atualizada",
+  "categoriaId": 1,
+  "precoCompra": 15.00,
+  "precoVenda": 50.00,
+  "fornecedorId": 1,
+  "status": "ATIVO"
+}
+
+### ==================== CLIENTES ====================
+
+### Listar clientes
+GET {{baseUrl}}/api/clientes
+Accept: {{contentType}}
+
+### Criar cliente
+POST {{baseUrl}}/api/clientes
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "nome": "Maria Silva",
+  "cpf": "12345678900",
+  "telefone": "11999999999",
+  "whatsapp": "11999999999",
+  "instagram": "@mariasilva",
+  "email": "maria@example.com",
+  "endereco": "Rua das Flores, 123",
+  "cidade": "São Paulo",
+  "estado": "SP",
+  "cep": "01234567",
+  "ativo": true
+}
+
+### Obter cliente por ID
+GET {{baseUrl}}/api/clientes/1
+Accept: {{contentType}}
+
+### Buscar clientes por nome
+GET {{baseUrl}}/api/clientes/buscar?nome=Maria
+Accept: {{contentType}}
+
+### ==================== VENDAS ====================
+
+### Listar vendas
+GET {{baseUrl}}/api/vendas
+Accept: {{contentType}}
+
+### Criar venda
+POST {{baseUrl}}/api/vendas
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "clienteId": 1,
+  "formaPagamento": "PIX",
+  "itens": [
+    {
+      "produtoId": 1,
+      "quantidade": 2,
+      "valorUnitario": 45.00,
+      "desconto": 0
+    }
+  ],
+  "observacoes": "Venda de teste"
+}
+
+### Obter venda por ID
+GET {{baseUrl}}/api/vendas/1
+Accept: {{contentType}}
+
+### ==================== ESTOQUE ====================
+
+### Consultar estoque de um produto
+GET {{baseUrl}}/api/estoque/produtos/1
+Accept: {{contentType}}
+
+### Registrar entrada de estoque
+POST {{baseUrl}}/api/movimentacoes
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "produtoId": 1,
+  "tipo": "ENTRADA",
+  "quantidade": 10,
+  "motivo": "Compra de fornecedor"
+}
+
+### Registrar saída de estoque
+POST {{baseUrl}}/api/movimentacoes
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "produtoId": 1,
+  "tipo": "SAIDA",
+  "quantidade": 5,
+  "motivo": "Ajuste de inventário"
+}
+
+### Listar movimentações
+GET {{baseUrl}}/api/movimentacoes
+Accept: {{contentType}}
+
+### ==================== FINANCEIRO ====================
+
+### Listar contas a pagar
+GET {{baseUrl}}/api/contas-pagar
+Accept: {{contentType}}
+
+### Criar conta a pagar
+POST {{baseUrl}}/api/contas-pagar
+Content-Type: {{contentType}}
+Authorization: Bearer {seu_token_aqui}
+
+{
+  "descricao": "Compra de estoque",
+  "fornecedorId": 1,
+  "valor": 500.00,
+  "vencimento": "2024-12-31",
+  "status": "PENDENTE"
+}
+
+### Listar contas a receber
+GET {{baseUrl}}/api/contas-receber
+Accept: {{contentType}}
+
+### ==================== AUDITORIA ====================
+
+### Listar logs de auditoria
+GET {{baseUrl}}/api/audit
+Accept: {{contentType}}
+
+### ==================== SWAGGER ====================
+
+### Acessar documentação Swagger
+GET {{baseUrl}}/swagger-ui.html
+Accept: text/html
+
+### Acessar OpenAPI JSON
+GET {{baseUrl}}/v3/api-docs
+Accept: {{contentType}}

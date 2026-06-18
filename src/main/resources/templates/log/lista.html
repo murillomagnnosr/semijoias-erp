@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Logs - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4"><i class="fas fa-terminal"></i> Logs do Sistema</h2>
+    <p class="text-muted">Logs de negócio e técnicos: requisições, autenticação, erros (RF27).</p>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Nível</th>
+                        <th>Origem</th>
+                        <th>Mensagem</th>
+                        <th>Endpoint</th>
+                        <th>HTTP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="l : ${logs}">
+                        <td th:text="${#temporals.format(l.dataLog, 'dd/MM/yyyy HH:mm:ss')}">data</td>
+                        <td>
+                            <span class="badge bg-info text-dark" th:if="${l.nivel.name() == 'INFO'}">INFO</span>
+                            <span class="badge bg-warning text-dark" th:if="${l.nivel.name() == 'WARN'}">WARN</span>
+                            <span class="badge bg-danger" th:if="${l.nivel.name() == 'ERROR'}">ERROR</span>
+                            <span class="badge bg-secondary" th:if="${l.nivel.name() == 'DEBUG'}">DEBUG</span>
+                        </td>
+                        <td><code th:text="${l.logger}">logger</code></td>
+                        <td><small th:text="${l.mensagem}">msg</small></td>
+                        <td><small th:text="${l.endpoint}">-</small></td>
+                        <td th:text="${l.statusCode}">-</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(logs)}">
+                        <td colspan="6" class="text-center text-muted">Nenhum log registrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

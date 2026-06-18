@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: semijoias-db
+    environment:
+      POSTGRES_USER: semijoias_user
+      POSTGRES_PASSWORD: semijoias_password
+      POSTGRES_DB: semijoias_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - semijoias-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U semijoias_user -d semijoias_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  semijoias-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: semijoias-erp
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/semijoias_db
+      SPRING_DATASOURCE_USERNAME: semijoias_user
+      SPRING_DATASOURCE_PASSWORD: semijoias_password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_ENABLED: true
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - semijoias-network
+    volumes:
+      - ./logs:/app/logs
+
+volumes:
+  postgres_data:
+
+networks:
+  semijoias-network:
+    driver: bridge

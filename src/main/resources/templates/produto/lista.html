@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Produtos - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="fas fa-cube"></i> Produtos</h2>
+        <a th:href="@{/produtos/novo}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Novo Produto
+        </a>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <form th:action="@{/produtos}" method="get" class="row g-2">
+                <div class="col-md-10">
+                    <input type="text" name="nome" th:value="${nome}" class="form-control" placeholder="Buscar por nome...">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-outline-primary"><i class="fas fa-search"></i> Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Compra</th>
+                        <th>Venda</th>
+                        <th>Lucro</th>
+                        <th>Estoque</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${produtos}">
+                        <td th:text="${p.codigo}">COD</td>
+                        <td th:text="${p.nome}">Nome</td>
+                        <td th:text="${p.categoria != null} ? ${p.categoria.nome} : '-'">Categoria</td>
+                        <td>R$ <span th:text="${#numbers.formatDecimal(p.precoCompra, 1, 'POINT', 2, 'COMMA')}">0,00</span></td>
+                        <td>R$ <span th:text="${#numbers.formatDecimal(p.precoVenda, 1, 'POINT', 2, 'COMMA')}">0,00</span></td>
+                        <td class="text-success">R$ <span th:text="${#numbers.formatDecimal(p.precoVenda.subtract(p.precoCompra), 1, 'POINT', 2, 'COMMA')}">0,00</span></td>
+                        <td>
+                            <span th:text="${p.quantidadeEstoque}">0</span>
+                            <span class="badge bg-danger" th:if="${p.quantidadeEstoque == 0}">Sem estoque</span>
+                        </td>
+                        <td class="text-end">
+                            <a th:href="@{/produtos/{id}/editar(id=${p.id})}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form th:action="@{/produtos/{id}/excluir(id=${p.id})}" method="post" class="d-inline"
+                                  onsubmit="return confirm('Deseja realmente excluir este produto?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(produtos)}">
+                        <td colspan="8" class="text-center text-muted">Nenhum produto encontrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

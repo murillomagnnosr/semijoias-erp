@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="page(title, main)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:replace="${title}">Gestão de Semijoias</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='6' r='4' fill='none' stroke='%23FA8072' stroke-width='2.6'/%3E%3Cline x1='16' y1='10' x2='16' y2='13' stroke='%23FA8072' stroke-width='2'/%3E%3Cpath d='M16 13L22 21L16 30L10 21Z' fill='%23FA8072'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('erp-theme') || 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;750&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+<div class="d-flex" id="wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark"><i class="fas fa-gem"></i></span>
+            <span class="brand-text">Gestão de<br>Semijoias</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">Principal</div>
+            <a class="nav-item" th:href="@{/dashboard}"><i class="fas fa-gauge-high"></i> Dashboard</a>
+
+            <div class="nav-section">Operação</div>
+            <a class="nav-item" th:href="@{/vendas}"><i class="fas fa-cash-register"></i> Vendas</a>
+            <a class="nav-item" th:href="@{/estoque}"><i class="fas fa-warehouse"></i> Estoque</a>
+            <a class="nav-item" th:href="@{/inventarios}"><i class="fas fa-clipboard-list"></i> Inventários</a>
+            <a class="nav-item" th:href="@{/produtos}"><i class="fas fa-gem"></i> Produtos</a>
+            <a class="nav-item" th:href="@{/categorias}"><i class="fas fa-tags"></i> Categorias</a>
+            <a class="nav-item" th:href="@{/clientes}"><i class="fas fa-users"></i> Clientes</a>
+
+            <div class="nav-section">Financeiro</div>
+            <a class="nav-item" th:href="@{/financeiro/fluxo-caixa}"><i class="fas fa-chart-line"></i> Fluxo de Caixa</a>
+            <a class="nav-item" th:href="@{/financeiro/contas-pagar}"><i class="fas fa-file-invoice-dollar"></i> Contas a Pagar</a>
+            <a class="nav-item" th:href="@{/financeiro/contas-receber}"><i class="fas fa-hand-holding-dollar"></i> Contas a Receber</a>
+
+            <div class="nav-section">Sistema</div>
+            <a class="nav-item" th:href="@{/relatorios}"><i class="fas fa-file-excel"></i> Relatórios</a>
+            <a class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/usuarios}"><i class="fas fa-user-shield"></i> Usuários</a>
+            <a class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/configuracoes}"><i class="fas fa-sliders"></i> Configurações</a>
+            <a class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/auditoria}"><i class="fas fa-user-secret"></i> Auditoria</a>
+            <a class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/logs}"><i class="fas fa-terminal"></i> Logs</a>
+            <a class="nav-item" th:href="@{/swagger-ui/index.html}" target="_blank"><i class="fas fa-book"></i> API (Swagger)</a>
+        </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <div class="content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menu-toggle" type="button"><i class="fas fa-bars"></i></button>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <button type="button" class="theme-toggle" id="theme-toggle" title="Alternar tema claro/escuro">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <span class="user-chip">
+                    <span class="avatar"><i class="fas fa-user"></i></span>
+                    <span sec:authentication="name">Usuário</span>
+                </span>
+                <form th:action="@{/logout}" method="post" class="mb-0">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-arrow-right-from-bracket"></i> Sair
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <div class="page fade-in">
+            <div th:replace="${main}">conteúdo</div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

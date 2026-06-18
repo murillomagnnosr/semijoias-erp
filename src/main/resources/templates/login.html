@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar · Gestão de Semijoias</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='6' r='4' fill='none' stroke='%23FA8072' stroke-width='2.6'/%3E%3Cline x1='16' y1='10' x2='16' y2='13' stroke='%23FA8072' stroke-width='2'/%3E%3Cpath d='M16 13L22 21L16 30L10 21Z' fill='%23FA8072'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;750&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <style>
+        :root { --salmon:#FA8072; --salmon-darker:#E0503D; --ink:#1F2329; --muted:#8A909C; --border:#EAEDF1; --border-strong:#DCE0E6; }
+        html, body { height: 100%; }
+        body {
+            margin: 0; display: flex; align-items: center; justify-content: center; padding: 24px;
+            font-family: "Inter","Segoe UI",sans-serif;
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #2B1410 0%, #7A2E22 38%, #E0503D 72%, #FA8072 100%);
+        }
+        /* Malha de luz / formas suaves animadas */
+        .bg-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; }
+        .orb1 { width: 520px; height: 520px; background: #FF9A8B; top: -160px; right: -120px; animation: float1 14s ease-in-out infinite; }
+        .orb2 { width: 440px; height: 440px; background: #FFD2C7; bottom: -160px; left: -120px; animation: float2 18s ease-in-out infinite; }
+        .orb3 { width: 300px; height: 300px; background: #F2624F; top: 40%; left: 60%; opacity: .35; animation: float1 20s ease-in-out infinite; }
+        @keyframes float1 { 0%,100% { transform: translate(0,0) scale(1);} 50% { transform: translate(-30px,40px) scale(1.08);} }
+        @keyframes float2 { 0%,100% { transform: translate(0,0) scale(1);} 50% { transform: translate(40px,-30px) scale(1.1);} }
+        /* Brilho/sparkle sutil */
+        body::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+            background-image:
+                radial-gradient(circle at 18% 28%, rgba(255,255,255,.9) 0, rgba(255,255,255,0) 2px),
+                radial-gradient(circle at 72% 62%, rgba(255,255,255,.7) 0, rgba(255,255,255,0) 2px),
+                radial-gradient(circle at 42% 82%, rgba(255,255,255,.6) 0, rgba(255,255,255,0) 1.5px),
+                radial-gradient(circle at 88% 22%, rgba(255,255,255,.7) 0, rgba(255,255,255,0) 1.5px);
+            background-size: 100% 100%;
+        }
+        .login-card {
+            position: relative; z-index: 2; width: 100%; max-width: 420px;
+            background: rgba(255,255,255,.97); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,.6); border-radius: 22px;
+            box-shadow: 0 30px 70px rgba(20,10,8,.4), 0 4px 14px rgba(20,10,8,.2);
+            overflow: hidden;
+        }
+        .login-head { padding: 36px 38px 8px; text-align: center; }
+        .login-mark {
+            width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px;
+            background: linear-gradient(135deg, #FA8072 0%, #F2624F 100%); color: #fff;
+            display: grid; place-items: center; font-size: 1.7rem;
+            box-shadow: 0 12px 26px rgba(250,128,114,.5);
+        }
+        .login-head h1 { font-size: 1.45rem; margin-bottom: 4px; color: var(--ink); font-weight: 750; letter-spacing: -.02em; }
+        .login-head p { color: var(--muted); font-size: .9rem; margin: 0; }
+        .login-body { padding: 24px 38px 38px; }
+        .login-body .form-label { font-weight: 600; color: var(--ink); font-size: .82rem; margin-bottom: .4rem; }
+        .login-body .form-control { border: 1px solid var(--border-strong); border-radius: 11px; padding: .62rem .85rem; }
+        .login-body .form-control:focus { border-color: var(--salmon); box-shadow: 0 0 0 .22rem rgba(250,128,114,.2); }
+        .login-body .input-group-text { background: #FFF5F3; border-color: var(--border-strong); color: var(--salmon-darker); border-radius: 11px 0 0 11px; }
+        .login-body .btn-primary {
+            background: linear-gradient(135deg, #FA8072 0%, #F2624F 100%); border: none; color: #fff;
+            padding: .7rem; font-size: .95rem; font-weight: 600; border-radius: 11px;
+            box-shadow: 0 8px 20px rgba(250,128,114,.4); transition: all .15s ease;
+        }
+        .login-body .btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 10px 26px rgba(250,128,114,.5); }
+        .login-foot { text-align: center; padding-bottom: 26px; color: var(--muted); font-size: .78rem; }
+    </style>
+</head>
+<body>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<div class="login-card">
+    <div class="login-head">
+        <div class="login-mark"><i class="fas fa-gem"></i></div>
+        <h1>Gestão de Semijoias</h1>
+        <p>Acesse sua conta para continuar</p>
+    </div>
+    <div class="login-body">
+        <div th:if="${param.error}" class="alert alert-danger">
+            <i class="fas fa-circle-exclamation"></i> Usuário ou senha inválidos.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success">
+            <i class="fas fa-circle-check"></i> Sessão encerrada com sucesso.
+        </div>
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Usuário</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" name="username" class="form-control" placeholder="Seu login" required autofocus>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Senha</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" name="password" class="form-control" placeholder="Sua senha" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-arrow-right-to-bracket"></i> Entrar
+            </button>
+        </form>
+    </div>
+    <div class="login-foot">Gestão de Semijoias · Painel administrativo</div>
+</div>
+</body>
+</html>

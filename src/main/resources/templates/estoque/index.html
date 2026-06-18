@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Estoque - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4"><i class="fas fa-warehouse"></i> Controle de Estoque</h2>
+
+    <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+    <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+    <div class="card mb-4">
+        <div class="card-header"><i class="fas fa-exchange-alt"></i> Nova Movimentação</div>
+        <div class="card-body">
+            <form th:action="@{/estoque/movimentar}" th:object="${movimentacao}" method="post" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Produto *</label>
+                    <select th:field="*{produtoId}" class="form-select" required>
+                        <option value="">Selecione...</option>
+                        <option th:each="p : ${produtos}" th:value="${p.id}"
+                                th:text="${p.codigo + ' - ' + p.nome + ' (saldo: ' + p.quantidadeEstoque + ')'}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Tipo *</label>
+                    <select th:field="*{tipo}" class="form-select" required>
+                        <option value="ENTRADA">Entrada</option>
+                        <option value="SAIDA">Saída</option>
+                        <option value="AJUSTE">Ajuste (define saldo)</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Quantidade *</label>
+                    <input type="number" th:field="*{quantidade}" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Motivo</label>
+                    <input type="text" th:field="*{motivo}" class="form-control">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-history"></i> Histórico de Movimentações</div>
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Produto</th>
+                        <th>Tipo</th>
+                        <th>Qtd</th>
+                        <th>Anterior</th>
+                        <th>Novo</th>
+                        <th>Motivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="m : ${movimentacoes}">
+                        <td th:text="${#temporals.format(m.dataMovimentacao, 'dd/MM/yyyy HH:mm')}">data</td>
+                        <td th:text="${m.produtoCodigo + ' - ' + m.produtoNome}">produto</td>
+                        <td>
+                            <span class="badge bg-success" th:if="${m.tipo == 'ENTRADA'}">ENTRADA</span>
+                            <span class="badge bg-danger" th:if="${m.tipo == 'SAIDA'}">SAÍDA</span>
+                            <span class="badge bg-warning text-dark" th:if="${m.tipo == 'AJUSTE'}">AJUSTE</span>
+                        </td>
+                        <td th:text="${m.quantidade}">0</td>
+                        <td th:text="${m.quantidadeAnterior}">0</td>
+                        <td th:text="${m.quantidadeNova}">0</td>
+                        <td th:text="${m.motivo}">-</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(movimentacoes)}">
+                        <td colspan="7" class="text-center text-muted">Nenhuma movimentação registrada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

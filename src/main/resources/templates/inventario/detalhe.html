@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Inventário - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="fas fa-clipboard-list"></i> Inventário #<span th:text="${inv.id}">1</span></h2>
+        <a th:href="@{/inventarios}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Voltar</a>
+    </div>
+
+    <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+    <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <p class="mb-1"><strong th:text="${inv.descricao}">desc</strong></p>
+            <span class="badge bg-primary" th:if="${inv.status == 'ABERTO'}">Aberto</span>
+            <span class="badge bg-success" th:if="${inv.status == 'CONCLUIDO'}">Concluído</span>
+            <span class="badge bg-secondary" th:if="${inv.status == 'CANCELADO'}">Cancelado</span>
+        </div>
+    </div>
+
+    <div class="card mb-3" th:if="${inv.status == 'ABERTO'}">
+        <div class="card-header"><i class="fas fa-pen"></i> Registrar Contagem</div>
+        <div class="card-body">
+            <form th:action="@{/inventarios/{id}/contar(id=${inv.id})}" th:object="${contagem}" method="post" class="row g-2">
+                <div class="col-md-5">
+                    <select th:field="*{produtoId}" class="form-select" required>
+                        <option value="">Produto...</option>
+                        <option th:each="p : ${produtos}" th:value="${p.id}"
+                                th:text="${p.codigo + ' - ' + p.nome + ' (sistema: ' + p.quantidadeEstoque + ')'}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="number" th:field="*{quantidadeFisica}" class="form-control" placeholder="Qtd física" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" th:field="*{justificativa}" class="form-control" placeholder="Justificativa">
+                </div>
+                <div class="col-md-1 d-grid">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-balance-scale"></i> Divergências</span>
+            <form th:if="${inv.status == 'ABERTO'}" th:action="@{/inventarios/{id}/concluir(id=${inv.id})}" method="post"
+                  onsubmit="return confirm('Concluir o inventário? Os ajustes de estoque serão aplicados automaticamente.');">
+                <button type="submit" class="btn btn-light btn-sm"><i class="fas fa-check-double"></i> Concluir e Ajustar</button>
+            </form>
+        </div>
+        <div class="card-body">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Sistema</th>
+                        <th>Físico</th>
+                        <th>Diferença</th>
+                        <th>Justificativa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="it : ${inv.itens}">
+                        <td th:text="${it.produtoCodigo + ' - ' + it.produtoNome}">produto</td>
+                        <td th:text="${it.quantidadeSistema}">0</td>
+                        <td th:text="${it.quantidadeFisica}">0</td>
+                        <td>
+                            <span th:text="${it.diferenca}"
+                                  th:class="${it.diferenca == 0} ? 'text-muted' : (${it.diferenca > 0} ? 'text-success fw-bold' : 'text-danger fw-bold')">0</span>
+                        </td>
+                        <td th:text="${it.justificativa}">-</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(inv.itens)}">
+                        <td colspan="5" class="text-center text-muted">Nenhuma contagem registrada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

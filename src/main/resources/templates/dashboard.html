@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Dashboard - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4"><i class="fas fa-gauge"></i> Dashboard</h2>
+
+    <!-- Indicadores financeiros -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-dollar-sign card-icon"></i>
+                <div class="card-title">Faturamento do Dia</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(faturamentoDia, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-calendar-alt card-icon"></i>
+                <div class="card-title">Faturamento do Mês</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(faturamentoMes, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-shopping-cart card-icon"></i>
+                <div class="card-title">Total de Vendas</div>
+                <div class="card-value" th:text="${totalVendas}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-users card-icon"></i>
+                <div class="card-title">Clientes</div>
+                <div class="card-value" th:text="${totalClientes}">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Indicadores de estoque -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-cube card-icon"></i>
+                <div class="card-title">Produtos Cadastrados</div>
+                <div class="card-value" th:text="${totalProdutos}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-triangle-exclamation card-icon text-warning"></i>
+                <div class="card-title">Estoque Baixo</div>
+                <div class="card-value text-warning" th:text="${estoqueBaixo}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-ban card-icon text-danger"></i>
+                <div class="card-title">Sem Estoque</div>
+                <div class="card-value text-danger" th:text="${produtosSemEstoque}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <i class="fas fa-tags card-icon"></i>
+                <div class="card-title">Categorias</div>
+                <div class="card-value" th:text="${totalCategorias}">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Indicadores financeiros (RF19) -->
+    <h5 class="text-muted mb-3"><i class="fas fa-coins"></i> Financeiro</h5>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title text-success">Receitas (mês)</div>
+                <div class="card-value text-success">R$ <span th:text="${#numbers.formatDecimal(receitas, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title text-danger">Despesas (mês)</div>
+                <div class="card-value text-danger">R$ <span th:text="${#numbers.formatDecimal(despesas, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title">Lucro Bruto</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(lucroBruto, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title">Lucro Líquido</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(lucroLiquido, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title">Saldo Atual</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(saldoAtual, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div class="card-title">Ticket Médio</div>
+                <div class="card-value">R$ <span th:text="${#numbers.formatDecimal(ticketMedio, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-bar"></i> Produtos por Categoria</div>
+                <div class="card-body">
+                    <canvas id="categoriaChart" height="160"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-trophy"></i> Produtos Mais Vendidos</div>
+                <div class="card-body">
+                    <canvas id="maisVendidosChart" height="160"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        Chart.defaults.color = '#8A909C';
+        Chart.defaults.borderColor = (document.documentElement.getAttribute('data-theme') === 'dark') ? '#272D36' : '#EAEDF1';
+        Chart.defaults.font.family = "Inter, 'Segoe UI', sans-serif";
+
+        const labels = /*[[${categoriaLabels}]]*/ [];
+        const valores = /*[[${categoriaValores}]]*/ [];
+        new Chart(document.getElementById('categoriaChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Quantidade de Produtos',
+                    data: valores,
+                    backgroundColor: '#FA8072',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+
+        const mvLabels = /*[[${maisVendidosLabels}]]*/ [];
+        const mvValores = /*[[${maisVendidosValores}]]*/ [];
+        new Chart(document.getElementById('maisVendidosChart'), {
+            type: 'bar',
+            data: {
+                labels: mvLabels,
+                datasets: [{
+                    label: 'Unidades Vendidas',
+                    data: mvValores,
+                    backgroundColor: '#EF6553',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+    </script>
+</main>
+</body>
+</html>

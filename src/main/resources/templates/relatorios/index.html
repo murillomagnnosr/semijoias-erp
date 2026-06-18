@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Relatórios - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4"><i class="fas fa-file-excel"></i> Relatórios e Dados</h2>
+
+    <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+    <!-- Resultado da importação -->
+    <div th:if="${resultado}" class="card mb-4">
+        <div class="card-header"><i class="fas fa-file-import"></i> Resultado da Importação</div>
+        <div class="card-body">
+            <p class="mb-2">
+                Entidade: <strong th:text="${resultado.entidade}">x</strong> |
+                Linhas: <span th:text="${resultado.totalLinhas}">0</span> |
+                <span class="text-success">Importados: <strong th:text="${resultado.importados}">0</strong></span> |
+                <span class="text-danger">Com erro: <strong th:text="${resultado.comErro}">0</strong></span>
+            </p>
+            <div th:if="${!resultado.erros.isEmpty()}" class="alert alert-warning mb-0">
+                <strong>Erros encontrados:</strong>
+                <ul class="mb-0">
+                    <li th:each="e : ${resultado.erros}" th:text="${e}">erro</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exportação -->
+    <div class="card mb-4">
+        <div class="card-header"><i class="fas fa-file-export"></i> Exportar para Excel (RF21 / RF24)</div>
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/produtos}"><i class="fas fa-cube"></i> Produtos</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/categorias}"><i class="fas fa-tags"></i> Categorias</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/clientes}"><i class="fas fa-users"></i> Clientes</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/fornecedores}"><i class="fas fa-truck"></i> Fornecedores</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/usuarios}"><i class="fas fa-user"></i> Usuários</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/vendas}"><i class="fas fa-cash-register"></i> Vendas</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/movimentacoes}"><i class="fas fa-exchange-alt"></i> Movimentações</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/contas-pagar}"><i class="fas fa-file-invoice-dollar"></i> Contas a Pagar</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/contas-receber}"><i class="fas fa-hand-holding-dollar"></i> Contas a Receber</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/inventarios}"><i class="fas fa-clipboard-list"></i> Inventários</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/lancamentos}"><i class="fas fa-coins"></i> Lançamentos</a>
+                <a class="btn btn-outline-success" th:href="@{/relatorios/exportar/configuracoes}"><i class="fas fa-cog"></i> Configurações</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Importação -->
+    <div class="card mb-4">
+        <div class="card-header"><i class="fas fa-file-import"></i> Importar Planilha (RF22)</div>
+        <div class="card-body">
+            <form th:action="@{/relatorios/importar}" method="post" enctype="multipart/form-data" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Entidade</label>
+                    <select name="entidade" class="form-select" required>
+                        <option value="categorias">Categorias</option>
+                        <option value="clientes">Clientes</option>
+                        <option value="produtos">Produtos</option>
+                        <option value="estoque">Estoque</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Arquivo (XLSX, XLS ou CSV)</label>
+                    <input type="file" name="arquivo" class="form-control" accept=".xlsx,.xls,.csv" required>
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Importar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Templates -->
+    <div class="card">
+        <div class="card-header"><i class="fas fa-download"></i> Modelos de Importação (RF23)</div>
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-secondary" th:href="@{/relatorios/template/categorias}"><i class="fas fa-download"></i> Modelo Categorias</a>
+                <a class="btn btn-outline-secondary" th:href="@{/relatorios/template/clientes}"><i class="fas fa-download"></i> Modelo Clientes</a>
+                <a class="btn btn-outline-secondary" th:href="@{/relatorios/template/produtos}"><i class="fas fa-download"></i> Modelo Produtos</a>
+                <a class="btn btn-outline-secondary" th:href="@{/relatorios/template/estoque}"><i class="fas fa-download"></i> Modelo Estoque</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Produto - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4">
+        <i class="fas fa-cube"></i>
+        <span th:text="${id != null} ? 'Editar Produto' : 'Novo Produto'">Produto</span>
+    </h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/produtos/salvar}" th:object="${produto}" method="post">
+                <input type="hidden" name="id" th:value="${id}">
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Código *</label>
+                        <input type="text" th:field="*{codigo}" class="form-control" required>
+                    </div>
+                    <div class="col-md-9 mb-3">
+                        <label class="form-label">Nome *</label>
+                        <input type="text" th:field="*{nome}" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descrição</label>
+                    <textarea th:field="*{descricao}" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Categoria *</label>
+                        <select th:field="*{categoriaId}" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nome}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Fornecedor</label>
+                        <select th:field="*{fornecedorId}" class="form-select">
+                            <option value="">Nenhum</option>
+                            <option th:each="f : ${fornecedores}" th:value="${f.id}" th:text="${f.nome}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Preço de Compra *</label>
+                        <input type="number" step="0.01" th:field="*{precoCompra}" class="form-control" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Preço de Venda *</label>
+                        <input type="number" step="0.01" th:field="*{precoVenda}" class="form-control" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Quantidade em Estoque</label>
+                        <input type="number" th:field="*{quantidadeEstoque}" class="form-control">
+                    </div>
+                </div>
+
+                <h6 class="text-muted mt-2 mb-3"><i class="fas fa-coins"></i> Custos adicionais (compõem o custo total)</h6>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Frete</label>
+                        <input type="number" step="0.01" th:field="*{custoFrete}" class="form-control">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Embalagem</label>
+                        <input type="number" step="0.01" th:field="*{custoEmbalagem}" class="form-control">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Taxas</label>
+                        <input type="number" step="0.01" th:field="*{custoTaxas}" class="form-control">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Estoque Mínimo</label>
+                        <input type="number" th:field="*{estoqueMinimo}" class="form-control">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select th:field="*{status}" class="form-select">
+                        <option value="ATIVO">Ativo</option>
+                        <option value="INATIVO">Inativo</option>
+                        <option value="DESCONTINUADO">Descontinuado</option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Salvar</button>
+                    <a th:href="@{/produtos}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Voltar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

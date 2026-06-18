@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Categoria - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4">
+        <i class="fas fa-tags"></i>
+        <span th:text="${id != null} ? 'Editar Categoria' : 'Nova Categoria'">Categoria</span>
+    </h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/categorias/salvar}" th:object="${categoria}" method="post">
+                <input type="hidden" name="id" th:value="${id}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nome *</label>
+                    <input type="text" th:field="*{nome}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descrição</label>
+                    <textarea th:field="*{descricao}" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" th:field="*{ativo}" class="form-check-input" id="ativo">
+                    <label class="form-check-label" for="ativo">Ativo</label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Salvar</button>
+                    <a th:href="@{/categorias}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Voltar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

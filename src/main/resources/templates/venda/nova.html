@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(~{::title}, ~{::main})}">
+<head><title>Nova Venda - Gestão de Semijoias</title></head>
+<body>
+<main>
+    <h2 class="mb-4"><i class="fas fa-cash-register"></i> Nova Venda</h2>
+
+    <form th:action="@{/vendas/salvar}" method="post" id="vendaForm">
+        <div class="card mb-3">
+            <div class="card-body row g-3">
+                <div class="col-md-5">
+                    <label class="form-label">Cliente (opcional)</label>
+                    <select name="clienteId" class="form-select">
+                        <option value="">Consumidor não identificado</option>
+                        <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nome}"></option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Forma de Pagamento *</label>
+                    <select name="formaPagamento" class="form-select" required>
+                        <option th:each="f : ${formasPagamento}" th:value="${f.nome}" th:text="${f.nome}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Observações</label>
+                    <input type="text" name="observacoes" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-list"></i> Itens da Venda</span>
+                <button type="button" class="btn btn-sm btn-light" onclick="addItem()">
+                    <i class="fas fa-plus"></i> Adicionar Item
+                </button>
+            </div>
+            <div class="card-body">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th style="width:40%">Produto</th>
+                            <th>Quantidade</th>
+                            <th>Valor Unitário</th>
+                            <th>Desconto</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="itensBody"></tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="4" class="text-end">Total da Venda:</th>
+                            <th colspan="2">R$ <span id="totalVenda">0,00</span></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Finalizar Venda</button>
+            <a th:href="@{/vendas}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Voltar</a>
+        </div>
+    </form>
+
+    <script th:inline="javascript">
+        const produtos = /*[[${produtos}]]*/ [];
+        let idx = 0;
+
+        function optionsProdutos() {
+            let opts = '<option value="">Selecione...</option>';
+            produtos.forEach(p => {
+                opts += `<option value="${p.id}" data-preco="${p.precoVenda}">${p.codigo} - ${p.nome} (saldo: ${p.quantidadeEstoque})</option>`;
+            });
+            return opts;
+        }
+
+        function addItem() {
+            const i = idx++;
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <select name="itens[${i}].produtoId" class="form-select produto" required onchange="preencherPreco(this)">
+                        ${optionsProdutos()}
+                    </select>
+                </td>
+                <td><input type="number" name="itens[${i}].quantidade" class="form-control qtd" value="1" min="1" required oninput="calc()"></td>
+                <td><input type="number" step="0.01" name="itens[${i}].valorUnitario" class="form-control valor" value="0" required oninput="calc()"></td>
+                <td><input type="number" step="0.01" name="itens[${i}].desconto" class="form-control desc" value="0" oninput="calc()"></td>
+                <td class="subtotal">R$ 0,00</td>
+                <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove(); calc();"><i class="fas fa-trash"></i></button></td>
+            `;
+            document.getElementById('itensBody').appendChild(row);
+        }
+
+        function preencherPreco(sel) {
+            const preco = sel.options[sel.selectedIndex].getAttribute('data-preco');
+            const row = sel.closest('tr');
+            if (preco) row.querySelector('.valor').value = preco;
+            calc();
+        }
+
+        function calc() {
+            let total = 0;
+            document.querySelectorAll('#itensBody tr').forEach(row => {
+                const qtd = parseFloat(row.querySelector('.qtd').value) || 0;
+                const valor = parseFloat(row.querySelector('.valor').value) || 0;
+                const desc = parseFloat(row.querySelector('.desc').value) || 0;
+                const sub = (qtd * valor) - desc;
+                row.querySelector('.subtotal').textContent = 'R$ ' + sub.toFixed(2).replace('.', ',');
+                total += sub;
+            });
+            document.getElementById('totalVenda').textContent = total.toFixed(2).replace('.', ',');
+        }
+
+        // Inicia com um item
+        addItem();
+
+        document.getElementById('vendaForm').addEventListener('submit', function(e) {
+            if (document.querySelectorAll('#itensBody tr').length === 0) {
+                e.preventDefault();
+                alert('Adicione ao menos um item à venda.');
+            }
+        });
+    </script>
+</main>
+</body>
+</html>
